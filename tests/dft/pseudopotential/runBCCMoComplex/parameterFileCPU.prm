@@ -1,0 +1,77 @@
+set SOLVER MODE = GS
+set USE GPU     = false
+set VERBOSITY   = 4
+
+subsection Geometry
+  set NATOMS                  = 16
+  set NATOM TYPES             = 1
+  set ATOMIC COORDINATES FILE = coordinates_16.inp
+  set DOMAIN VECTORS FILE     = domainVectors_16.inp
+  subsection Optimization
+    set ION FORCE        = false
+    set CELL STRESS      = false
+  end
+end
+
+subsection Boundary conditions
+  set PERIODIC1               = true
+  set PERIODIC2               = true
+  set PERIODIC3               = true
+end
+
+
+subsection DFT functional parameters
+  set EXCHANGE CORRELATION TYPE       = LDA-PZ #LDA-PZ #GGA-PBE
+  set PSEUDOPOTENTIAL CALCULATION     = true
+  set PSEUDOPOTENTIAL FILE NAMES LIST = pseudo.inp
+  subsection Dispersion Correction
+    set D3 ATM                        = true       # matrixFreeFlag
+    set D4 MBD                        = false       # Stiffness
+  end
+end
+
+
+subsection Finite element mesh parameters
+  set POLYNOMIAL ORDER                   = 7
+  subsection Auto mesh generation parameters
+    set MESH SIZE AROUND ATOM               = 2.39
+  end
+end
+
+subsection SCF parameters
+  set MAXIMUM ITERATIONS = 1
+  set MIXING PARAMETER   = 0.5
+  set MIXING METHOD      = ANDERSON_WITH_KERKER
+  set TEMPERATURE        = 500
+  set TOLERANCE          = 5e-5
+  subsection Eigen-solver parameters
+    set NUMBER OF KOHN-SHAM WAVEFUNCTIONS                    = 256
+    set CHEBY WFC BLOCK SIZE                                 = 256
+    set WFC BLOCK SIZE                                       = 256
+    #set CHEBYSHEV FILTER TOLERANCE                           = 1e-12
+    set OVERLAP COMPUTE COMMUN CHEBY                         = false
+    set OVERLAP COMPUTE COMMUN ORTHO RR                      = false
+    set SUBSPACE PROJ SHEP GPU                               = false
+    set ENABLE HAMILTONIAN TIMES VECTOR OPTIM                = false
+    set USE RE-FORMULATED CHFSI                              = true
+    set USE SINGLE PREC CHEBY                                = true
+    set USE MIXED PREC RR_SR                                 = true
+    set USE MIXED PREC XTHX                                  = true
+    set USE MIXED PREC XTOX                                  = true
+    set RESTRICT TO SINGLE FILTER PASS                       = false
+  end
+end
+
+subsection Brillouin zone k point sampling options
+  set USE GROUP SYMMETRY         = false
+  set USE TIME REVERSAL SYMMETRY = false
+  set kPOINT RULE FILE           =
+  subsection Monkhorst-Pack (MP) grid generation
+    set SAMPLING POINTS 1 = 1
+    set SAMPLING POINTS 2 = 1
+    set SAMPLING POINTS 3 = 1
+    set SAMPLING SHIFT 1  = 1
+    set SAMPLING SHIFT 2  = 1
+    set SAMPLING SHIFT 3  = 1
+  end
+end

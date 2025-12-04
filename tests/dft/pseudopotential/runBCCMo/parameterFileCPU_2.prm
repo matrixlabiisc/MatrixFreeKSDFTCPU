@@ -1,0 +1,59 @@
+set SOLVER MODE = GS
+set USE GPU     = false
+set VERBOSITY   = 4
+
+subsection Geometry
+  set NATOMS                  = 127
+  set NATOM TYPES             = 1
+  set ATOMIC COORDINATES FILE = coordinates.inp
+  set DOMAIN VECTORS FILE     = domainVectors.inp
+  subsection Optimization
+    set ION FORCE        = true
+    set CELL STRESS      = true
+  end
+end
+
+subsection Boundary conditions
+  set PERIODIC1               = true
+  set PERIODIC2               = true
+  set PERIODIC3               = true
+end
+
+
+subsection DFT functional parameters
+  set EXCHANGE CORRELATION TYPE       = 4
+  set PSEUDOPOTENTIAL CALCULATION     = true
+  set PSEUDOPOTENTIAL FILE NAMES LIST = pseudo.inp
+  subsection Dispersion Correction
+    set D3 ATM                        = true       # matrixFreeFlag
+    set TWO BODY CUTOFF               = 16          # batchSize
+  end
+end
+
+
+subsection Finite element mesh parameters
+  set POLYNOMIAL ORDER                   = 7
+  subsection Auto mesh generation parameters
+    set MESH SIZE AROUND ATOM               = 1.34
+    set BASE MESH SIZE                      = 1.32222
+    set AUTO ADAPT BASE MESH SIZE           = false
+  end
+end
+
+subsection SCF parameters
+  set MIXING PARAMETER   = 0.5
+  set MIXING METHOD      = ANDERSON_WITH_KERKER
+  set TEMPERATURE        = 500
+  set TOLERANCE          = 5e-5
+  subsection Eigen-solver parameters
+    set NUMBER OF KOHN-SHAM WAVEFUNCTIONS                    = 1024
+    set CHEBY WFC BLOCK SIZE                                 = 512
+    set WFC BLOCK SIZE                                       = 512
+    set USE MIXED PREC CHEBY                                 = false
+    #set CHEBYSHEV FILTER TOLERANCE                           = 5e-5
+    set OVERLAP COMPUTE COMMUN CHEBY                         = false
+    set OVERLAP COMPUTE COMMUN ORTHO RR                      = false
+    set SUBSPACE PROJ SHEP GPU                               = false
+    set ENABLE HAMILTONIAN TIMES VECTOR OPTIM                = false
+  end
+end

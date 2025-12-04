@@ -1,0 +1,993 @@
+==========================================================================================================
+==========================================================================================================
+			Welcome to the Open Source program DFT-FE version	1.1.0-pre		        
+This is a C++ code for materials modeling from first principles using Kohn-Sham density functional theory.
+This is a real-space code for periodic, semi-periodic and non-periodic pseudopotential
+and all-electron calculations, and is based on adaptive finite-element discretization.
+For further details, and citing, please refer to our website: https://sites.google.com/umich.edu/dftfe
+==========================================================================================================
+ DFT-FE Mentors and Development leads (alphabetically) :									
+														
+ Sambit Das               - University of Michigan, USA
+ Vikram Gavini            - University of Michigan, USA
+ Phani Motamarri          - Indian Institute of Science, India
+ (A complete list of the many authors that have contributed to DFT-FE can be found in the authors file)
+==========================================================================================================
+ 	     Copyright (c) 2017-2025 The Regents of the University of Michigan and DFT-FE authors         
+ 			DFT-FE is published under [LGPL v2.1 or newer] 				
+==========================================================================================================
+==========================================================================================================
+set RESTART        = false
+set RESTART FOLDER = .
+set SOLVER MODE    = GS
+set USE GPU        = false
+set VERBOSITY      = 4
+subsection NEB
+  set ALLOW IMAGE FREEZING             = false
+  set BFGS STEP METHOD                 = QN
+  set ION RELAX FLAGS FILE             = 
+  set LBFGS HISTORY                    = 5
+  set MAXIMUM ION UPDATE STEP          = 0.5
+  set MAXIMUM NUMBER OF NEB ITERATIONS = 100
+  set MAXIMUM SPRING CONSTANT          = 5e-3
+  set MAX LINE SEARCH ITER             = 5
+  set MINIMUM SPRING CONSTANT          = 2e-3
+  set NEB COORDINATES FILE             = 
+  set NEB DOMAIN VECTORS FILE          = 
+  set NEB OPT SOLVER                   = LBFGS
+  set NUMBER OF IMAGES                 = 7
+  set PATH THRESHOLD                   = 5e-4
+end
+set KEEP SCRATCH FOLDER                             = false
+set MEM OPT MODE                                    = false
+set REPRODUCIBLE OUTPUT                             = false
+set WRITE STRUCTURE ENERGY FORCES DATA POST PROCESS = false
+subsection Boundary conditions
+  set CONSTRAINTS FROM SERIAL DOFHANDLER = false
+  set CONSTRAINTS PARALLEL CHECK         = false
+  set FLOATING NUCLEAR CHARGES           = true
+  set MULTIPOLE BOUNDARY CONDITIONS      = false
+  set PERIODIC1                          = false
+  set PERIODIC2                          = false
+  set PERIODIC3                          = false
+  set POINT WISE DIRICHLET CONSTRAINT    = false
+  set SELF POTENTIAL RADIUS              = 0.0
+  set SMEARED NUCLEAR CHARGES            = true
+end
+subsection Brillouin zone k point sampling options
+  set USE GROUP SYMMETRY         = false
+  set USE TIME REVERSAL SYMMETRY = false
+  set kPOINT RULE FILE           = 
+  subsection Monkhorst-Pack (MP) grid generation
+    set SAMPLING POINTS 1 = 1
+    set SAMPLING POINTS 2 = 1
+    set SAMPLING POINTS 3 = 1
+    set SAMPLING SHIFT 1  = 0
+    set SAMPLING SHIFT 2  = 0
+    set SAMPLING SHIFT 3  = 0
+  end
+end
+subsection DFT functional parameters
+  set AUX BASIS DATA                  = 
+  set AUX BASIS TYPE                  = FE
+  set EXCHANGE CORRELATION TYPE       = GGA-PBE
+  set MODEL XC INPUT FILE             = 
+  set NET CHARGE                      = 0.0
+  set PSEUDOPOTENTIAL CALCULATION     = true
+  set PSEUDOPOTENTIAL FILE NAMES LIST = pseudo.inp
+  set PSEUDO TESTS FLAG               = false
+  set PSP CUTOFF IMAGE CHARGES        = 15.0
+  set SPIN POLARIZATION               = 0
+  set TOTAL MAGNETIZATION             = 0.0
+  subsection CONFINING POTENTIAL parameters
+    set APPLY CONFINING POTENTIAL = false
+    set C PARAM                   = 1.0
+    set INNER RADIUS              = 17.0
+    set OUTER RADIUS              = 20.0
+    set W PARAM                   = 1.0
+  end
+  subsection Dispersion Correction
+    set CN CUTOFF                  = 40.0
+    set D3 ATM                     = true
+    set D3 DAMPING TYPE            = 3
+    set D4 MBD                     = false
+    set DAMPING PARAMETERS FILE    = 
+    set DISPERSION CORRECTION TYPE = 0
+    set THREE BODY CUTOFF          = 40.0
+    set TWO BODY CUTOFF            = 94.8683298050514
+  end
+  subsection Hubbard Parameters
+    set HUBBARD PARAMETERS FILE = 
+  end
+end
+subsection Finite element mesh parameters
+  set POLYNOMIAL ORDER                = 8
+  set POLYNOMIAL ORDER ELECTROSTATICS = 0
+  subsection Auto mesh generation parameters
+    set ATOM BALL RADIUS                  = 1.3
+    set AUTO ADAPT BASE MESH SIZE         = true
+    set BASE MESH SIZE                    = 0.0
+    set ERROR ESTIMATE WAVEFUNCTIONS      = 5
+    set GAUSSIAN CONSTANT FORCE GENERATOR = 0.75
+    set GAUSSIAN ORDER FORCE GENERATOR    = 4.0
+    set GAUSSIAN ORDER MOVE MESH TO ATOMS = 4.0
+    set INNER ATOM BALL RADIUS            = 0.0
+    set MESH ADAPTION                     = false
+    set MESH SIZES FILE                   = 
+    set MESH SIZE AROUND ATOM             = 0.4
+    set MESH SIZE AT ATOM                 = 0.0
+    set NUM LEVELS                        = 10
+    set TOLERANCE FOR MESH ADAPTION       = 1
+    set TOP FRAC                          = 0.1
+    set USE FLAT TOP GENERATOR            = false
+  end
+end
+subsection FunctionalTest
+  set TEST NAME = 
+end
+subsection GPU
+  set AUTO GPU BLOCK SIZES         = true
+  set FINE GRAINED GPU TIMINGS     = false
+  set SUBSPACE ROT FULL CPU MEM    = true
+  set USE DCCL                     = false
+  set USE ELPA GPU KERNEL          = false
+  set USE GPUDIRECT MPI ALL REDUCE = false
+end
+subsection Geometry
+  set ATOMIC COORDINATES FILE      = coordinates.inp
+  set ATOMIC DISP COORDINATES FILE = 
+  set DOMAIN VECTORS FILE          = domainVectors.inp
+  set NATOMS                       = 16
+  set NATOM TYPES                  = 4
+  subsection Optimization
+    set BFGS STEP METHOD           = QN
+    set CELL CONSTRAINT TYPE       = 12
+    set CELL OPT SOLVER            = LBFGS
+    set CELL STRESS                = false
+    set FORCE TOL                  = 1e-4
+    set ION FORCE                  = false
+    set ION OPT SOLVER             = LBFGS
+    set ION RELAX FLAGS FILE       = 
+    set LBFGS HISTORY              = 5
+    set MAXIMUM CELL UPDATE STEP   = 0.1
+    set MAXIMUM ION UPDATE STEP    = 0.5
+    set MAXIMUM OPTIMIZATION STEPS = 300
+    set MAXIMUM STAGGERED CYCLES   = 300
+    set MAX LINE SEARCH ITER       = 5
+    set NON SELF CONSISTENT FORCE  = false
+    set OPTIMIZATION MODE          = ION
+    set REUSE DENSITY              = 1
+    set REUSE WFC                  = true
+    set STRESS TOL                 = 1e-6
+    set USE PRECONDITIONER         = false
+  end
+end
+subsection Helmholtz problem parameters
+  set ABSOLUTE TOLERANCE HELMHOLTZ = 1e-10
+  set MAXIMUM ITERATIONS HELMHOLTZ = 10000
+end
+subsection Molecular Dynamics
+  set ATOMIC MASSES FILE          = 
+  set BOMD                        = false
+  set EXTRAPOLATE DENSITY         = 0
+  set MAX JACOBIAN RATIO FACTOR   = 1.5
+  set MAX WALL TIME               = 2592000.0
+  set NUMBER OF STEPS             = 1000
+  set STARTING TEMPERATURE        = 300.0
+  set TEMPERATURE CONTROLLER TYPE = NO_CONTROL
+  set THERMOSTAT TIME CONSTANT    = 100
+  set TIME STEP                   = 0.5
+  set TRACKING ATOMIC NO          = 0
+end
+subsection Parallelization
+  set BAND PARAL OPT           = true
+  set MPI ALLREDUCE BLOCK SIZE = 100.0
+  set NPBAND                   = 1
+  set NPKPT                    = 1
+end
+subsection Poisson problem parameters
+  set GPU MODE           = false
+  set MAXIMUM ITERATIONS = 20000
+  set TOLERANCE          = 1e-10
+  set VSELF GPU MODE     = true
+end
+subsection Post-processing Options
+  set DELTA ENERGY                       = 0.01
+  set DOS SMEAR TEMPERATURE              = 500
+  set PRINT KINETIC ENERGY               = false
+  set READ ATOMIC WFC PDOS FROM PSP FILE = false
+  set WRITE BANDS                        = false
+  set WRITE DENSITY FE MESH              = false
+  set WRITE DENSITY OF STATES            = false
+  set WRITE DENSITY QUAD DATA            = false
+  set WRITE LOCALIZATION LENGTHS         = false
+  set WRITE LOCAL DENSITY OF STATES      = false
+  set WRITE PROJECTED DENSITY OF STATES  = false
+  set WRITE WFC FE MESH                  = false
+end
+subsection SCF Checkpointing and Restart
+  set LOAD RHO DATA         = false
+  set RESTART SP FROM NO SP = false
+  set SAVE RHO DATA         = false
+end
+subsection SCF parameters
+  set ADAPT ANDERSON MIXING PARAMETER = false
+  set COMPUTE ENERGY EACH ITER        = false
+  set CONSTRAINT MAGNETIZATION        = false
+  set ENERGY TOLERANCE                = 1e-07
+  set KERKER MIXING PARAMETER         = 0.05
+  set MAXIMUM ITERATIONS              = 1
+  set MIXING HISTORY                  = 20
+  set MIXING METHOD                   = ANDERSON
+  set MIXING PARAMETER                = 0.2
+  set RESTA FERMI WAVEVECTOR          = 5.81
+  set RESTA SCREENING LENGTH          = 6.61
+  set SPIN MIXING ENHANCEMENT FACTOR  = 1.0
+  set STARTING WFC                    = ATOMIC
+  set TEMPERATURE                     = 500
+  set TOLERANCE                       = 1e-5
+  set USE ENERGY RESIDUAL METRIC      = false
+  subsection Eigen-solver parameters
+    set ALGO                                                 = NORMAL
+    set ALLOW MULTIPLE PASSES POST FIRST SCF                 = true
+    set CHEBYSHEV FILTER TOLERANCE                           = 0.0
+    set CHEBYSHEV POLYNOMIAL DEGREE                          = 0
+    set CHEBYSHEV POLYNOMIAL DEGREE SCALING FACTOR FIRST SCF = 1.34
+    set CHEBY WFC BLOCK SIZE                                 = 64
+    set HIGHEST STATE OF INTEREST FOR CHEBYSHEV FILTERING    = 0
+    set NUMBER OF CORE EIGEN STATES FOR MIXED PREC RR        = 0
+    set NUMBER OF KOHN-SHAM WAVEFUNCTIONS                    = 64
+    set ORTHOGONALIZATION TYPE                               = Auto
+    set OVERLAP COMPUTE COMMUN CHEBY                         = false
+    set OVERLAP COMPUTE COMMUN ORTHO RR                      = false
+    set RESTRICT TO SINGLE FILTER PASS                       = false
+    set REUSE LANCZOS UPPER BOUND                            = false
+    set SCALAPACKPROCS                                       = 0
+    set SCALAPACK BLOCK SIZE                                 = 0
+    set SUBSPACE PROJ SHEP GPU                               = false
+    set SUBSPACE ROT DOFS BLOCK SIZE                         = 10000
+    set TENSOR OP TYPE SINGLE PREC CHEBY                     = FP32
+    set USE APPROXIMATE OVERLAP MATRIX                       = true
+    set USE ELPA                                             = true
+    set USE MIXED PREC CGS SR                                = false
+    set USE MIXED PREC COMMUN ONLY XTOX XTHX                 = false
+    set USE MIXED PREC RR_SR                                 = false
+    set USE MIXED PREC XTHX                                  = false
+    set USE MIXED PREC XTOX                                  = false
+    set USE RE-FORMULATED CHFSI                              = false
+    set USE SINGLE PREC CHEBY                                = false
+    set USE SINGLE PREC COMMUN CHEBY                         = false
+    set WFC BLOCK SIZE                                       = 64
+  end
+  subsection LOW RANK DIELECM PRECOND
+    set ADAPTIVE RANK REL TOL            = 0.3
+    set BETA TOL                         = 0.1
+    set ESTIMATE JAC CONDITION NO        = false
+    set METHOD SUB TYPE                  = ADAPTIVE
+    set POISSON SOLVER ABS TOL           = 1e-6
+    set STARTING NORM LARGE DAMPING      = 2.0
+    set USE SINGLE PREC DENSITY RESPONSE = false
+  end
+end
+Setting ORTHOGONALIZATION TYPE=CGS for pseudopotential calculations 
+=================================MPI Parallelization=========================================
+Total number of MPI tasks: 96
+k-point parallelization processor groups: 1
+Band parallelization processor groups: 1
+Number of MPI tasks for finite-element domain decomposition: 96
+============================================================================================
+Threads per MPI task: 1
+number of atoms: 16
+number of atoms types: 4
+
+Reading Pseudo-potential data for each atom from the list given in : pseudo.inp
+ Reading Pseudopotential File: C.upf, with atomic number: 6, and has data for nonlinear core-correction
+ Reading Pseudopotential File: H.upf, with atomic number: 1, and has no nonlinear core-correction
+ Reading Pseudopotential File: N.upf, with atomic number: 7, and has data for nonlinear core-correction
+ Reading Pseudopotential File: O.upf, with atomic number: 8, and has data for nonlinear core-correction
+Z:6
+Z:8
+Z:7
+Z:1
+reading data from file: dftfeScratch0t1760882852419/z1/psi10.inp
+reading data from file: dftfeScratch0t1760882852419/z6/psi20.inp
+reading data from file: dftfeScratch0t1760882852419/z8/psi20.inp
+reading data from file: dftfeScratch0t1760882852419/z7/psi20.inp
+reading data from file: dftfeScratch0t1760882852419/z6/psi21.inp
+reading data from file: dftfeScratch0t1760882852419/z8/psi21.inp
+reading data from file: dftfeScratch0t1760882852419/z7/psi21.inp
+=============================================================================================================================
+number of electrons: 64
+number of eigen values: 64
+number of wavefunctions computed using single atom data to be used as initial guess for starting the SCF: 43
+=============================================================================================================================
+Atleast one atom has pseudopotential with nonlinear core correction
+Scalapack Matrix created, row procs: 1
+Atomic system initialization, wall time: 2.12144s.
+-----------Simulation Domain bounding vectors (lattice vectors in fully periodic case)-------------
+v1 : 4.000000000000000000e+01 0.000000000000000000e+00 0.000000000000000000e+00
+v2 : 0.000000000000000000e+00 4.000000000000000000e+01 0.000000000000000000e+00
+v3 : 0.000000000000000000e+00 0.000000000000000000e+00 4.000000000000000000e+01
+-----------------------------------------------------------------------------------------
+------------Cartesian coordinates of atoms (origin at center of domain)------------------
+AtomId 0:  -6.189561260000000509e-01 -4.269245332000000115e-01 -5.396939316000000098e-01
+AtomId 1:  1.187810891999999896e+00 1.491525290000000004e+00 -7.298003659999999782e-01
+AtomId 2:  3.066198523999999814e+00 1.730386654999999996e+00 1.100021308999999947e+00
+AtomId 3:  3.132716879000000176e+00 6.837264843000000203e-02 3.140736404000000093e+00
+AtomId 4:  1.309698218000000081e+00 -1.823809983999999940e+00 3.357676946999999856e+00
+AtomId 5:  -5.460127028000000271e-01 -2.082513472000000032e+00 1.515383080999999965e+00
+AtomId 6:  -2.622821564000000105e+00 -8.046807582999999653e-01 -2.499339781999999843e+00
+AtomId 7:  -3.576188326000000028e+00 -2.925709207999999784e+00 -2.827396213000000103e+00
+AtomId 8:  -3.308414153000000191e+00 1.210900980999999987e+00 -3.861265302000000066e+00
+AtomId 9:  1.159465001999999911e+00 2.783530949000000199e+00 -2.329831361000000101e+00
+AtomId 10:  4.468753152999999756e+00 3.214388474000000162e+00 9.201193946000000290e-01
+AtomId 11:  4.587427944999999951e+00 2.499753158999999947e-01 4.569369251000000354e+00
+AtomId 12:  1.326138833999999989e+00 -3.107122903000000047e+00 4.966022736000000215e+00
+AtomId 13:  -1.950268085000000040e+00 -3.571806522999999789e+00 1.637081435000000029e+00
+AtomId 14:  -4.765203918000000094e+00 1.009834136000000049e+00 -5.113586714000000200e+00
+AtomId 15:  -2.850344573000000103e+00 2.983652930999999953e+00 -3.305496887999999966e+00
+-----------------------------------------------------------------------------------------
+image charges and k point generation, wall time: 0.000204173s.
+Minimum distance between atoms: 1.913466944148828119e+00
+Periodic Face Normals 1: 1.600000000000000000e+03 0.000000000000000000e+00 0.000000000000000000e+00
+Periodic Face Normals 2: 0.000000000000000000e+00 1.600000000000000000e+03 0.000000000000000000e+00
+Periodic Face Normals 3: 0.000000000000000000e+00 0.000000000000000000e+00 1.600000000000000000e+03
+Periodic Facepairs size: 0
+
+Coarse triangulation number of elements: 2197
+refinement in progress, level: 0
+refinement in progress, level: 1
+refinement in progress, level: 2
+refinement in progress, level: 3
+Hanging node and periodic constraints parallel consistency achieved.
+Triangulation generation summary: 
+ num elements: 7027, num refinement levels: 4, min element length: 3.846153846153805844e-01, max element length: 3.076923076923080203e+00
+ numParallelCells: 7027
+Periodic Face Normals 1: 1.600000000000000000e+03 0.000000000000000000e+00 0.000000000000000000e+00
+Periodic Face Normals 2: 0.000000000000000000e+00 1.600000000000000000e+03 0.000000000000000000e+00
+Periodic Face Normals 3: 0.000000000000000000e+00 0.000000000000000000e+00 1.600000000000000000e+03
+Periodic Facepairs size: 0
+
+Coarse triangulation number of elements: 2197
+refinement in progress, level: 0
+refinement in progress, level: 1
+refinement in progress, level: 2
+refinement in progress, level: 3
+Hanging node and periodic constraints parallel consistency achieved.
+Triangulation generation summary: 
+ num elements: 7027, num refinement levels: 4, min element length: 3.846153846153805844e-01, max element length: 3.076923076923080203e+00
+ numParallelCells: 7027
+mesh generation, wall time: 1.49236s.
+
+Mesh generation completed, Current maximum memory usage across all processors: 2.603116607666015625e+01 GB out of 6.935567665100097656e+02
+
+
+Inititialization of meshmovement class objects completed, Current maximum memory usage across all processors: 2.603069305419921875e+01 GB out of 6.935567665100097656e+02
+
+
+Distributed dofs, Current maximum memory usage across all processors: 2.603088760375976562e+01 GB out of 6.935567665100097656e+02
+
+
+Extracted indices, Current maximum memory usage across all processors: 2.610731124877929688e+01 GB out of 6.935567665100097656e+02
+
+
+Created the basic constraint matrices, Current maximum memory usage across all processors: 3.220486068725585938e+01 GB out of 6.935567665100097656e+02
+
+
+Force initUnmoved, Current maximum memory usage across all processors: 3.220486068725585938e+01 GB out of 6.935567665100097656e+02
+
+unmoved setup, wall time: 0.997741s.
+
+initUnmovedTriangulation completed, Current maximum memory usage across all processors: 3.220473480224609375e+01 GB out of 6.935567665100097656e+02
+
+
+moveMeshToAtoms completed, Current maximum memory usage across all processors: 3.220473480224609375e+01 GB out of 6.935567665100097656e+02
+
+
+Finite element mesh information
+-------------------------------------------------
+FE interpolating polynomial order for Kohn-Sham eigenvalue problem: 8
+FE interpolating polynomial order for electrostatics solve: 8
+FE interpolating polynomial order for nodal electron density computation: 8
+number of elements: 7027
+number of degrees of freedom for the Kohn-Sham eigenvalue problem : 3829582
+Minimum mesh size: 3.846153846153805844e-01
+-------------------------------------------------
+
+-----------------------------------------------------------------------------
+Rough estimate of peak memory requirement (RAM) total: 5.584298393600000310e+01 GB.
+Rough estimate of peak memory requirement (RAM) per MPI task: 5.816977493333334026e-01 GB.
+DFT-FE Message: many of the memory optimizations implemented
+in DFT-FE are useful only for larger system sizes.
+-----------------------------------------------------------------------------
+
+Dofs distributed again, Current maximum memory usage across all processors: 3.222730255126953125e+01 GB out of 6.935567665100097656e+02
+
+initBoundaryConditions: Time taken for creating dofhandler related objects: 1.038467980000001845e-01
+
+Created support points, Current maximum memory usage across all processors: 3.222730255126953125e+01 GB out of 6.935567665100097656e+02
+
+
+Called force init moved, Current maximum memory usage across all processors: 3.223499298095703125e+01 GB out of 6.935567665100097656e+02
+
+initBoundaryConditions: Time taken for force init moved: 1.774323000000244122e-03
+initBoundaryConditions: Time taken for matrix free reinit: 5.381865026999999913e+00
+
+Called matrix free reinit, Current maximum memory usage across all processors: 5.824620437622070312e+01 GB out of 6.935567665100097656e+02
+
+Volume of the domain (Bohr^3): 6.400000000000014552e+04
+Determining the ball radius around the atom for nuclear self-potential solve... 
+...Adaptively set ball radius: 4.000000000000000000e+00
+number bins: 13
+bin 0: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 4.000000000000000000e+00
+bin 1: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 4.000000000000000000e+00
+bin 2: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 4.000000000000000000e+00
+bin 3: number of global atoms: 2
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 4: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 5: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 6: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 7: number of global atoms: 2
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 8: number of global atoms: 2
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 9: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 10: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 11: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+bin 12: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.500000000000000000e+00
+
+
++-------------------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start              | 1.245e+01s |            |
+|                                                       |            |            |
+| Section                                   | no. calls |  wall time | % of total |
++-------------------------------------------+-----------+------------+------------+
+| create bins: find nodes inside atom balls |         1 | 6.153e-02s |  4.94e-01% |
+| create bins: initial overheads            |         1 | 4.487e-02s |  3.60e-01% |
+| create bins: local interaction maps       |         1 | 9.019e-04s | 0.000e+00% |
+| create bins: put in bins                  |         1 | 1.444e-03s | 0.000e+00% |
+| create bins: sanity check                 |         1 | 2.316e-01s |  1.86e+00% |
+| create bins: set boundary conditions      |         1 | 1.210e+01s |  9.72e+01% |
++-------------------------------------------+-----------+------------+------------+
+
+Create atom bins, wall time: 12.4537s.
+updateAtomPositionsAndMoveMesh: initBoundaryConditions: Time taken for bins update: 1.245398634799999904e+01
+initBoundaryConditions: Time taken for initpRefinedObjects: 1.377968493499999880e+01
+moved setup, wall time: 19.2694s.
+
+initBoundaryConditions completed, Current maximum memory usage across all processors: 1.254682426452636719e+02 GB out of 6.935567665100097656e+02
+
+
+Overloaded constraint matrices initialized, Current maximum memory usage across all processors: 1.258330421447753906e+02 GB out of 6.935567665100097656e+02
+
+
+Setting initial guess for wavefunctions....
+
+Created flattened array eigenvectors before update ghost values, Current maximum memory usage across all processors: 1.266719856262207031e+02 GB out of 6.935567665100097656e+02
+
+Number of wavefunctions generated randomly to be used as initial guess for starting the SCF : 21
+initialize wave functions, wall time: 0.981324s.
+
+Created flattened array eigenvectors, Current maximum memory usage across all processors: 1.267099380493164062e+02 GB out of 6.935567665100097656e+02
+
+
+Reading initial guess for electron-density.....
+initial total charge before normalizing to number of electrons: 4.599997262338655446e+01
+Initial total charge: 6.400000000000031264e+01
+initialize density, wall time: 0.441307s.
+
+initRho called, Current maximum memory usage across all processors: 1.267096977233886719e+02 GB out of 6.935567665100097656e+02
+
+init electronic fields, wall time: 1.46959s.
+
+initElectronicFields completed, Current maximum memory usage across all processors: 1.267096977233886719e+02 GB out of 6.935567665100097656e+02
+
+
+Pseudopotential initalization....
+
+Reading data for core electron-density to be used in nonlinear core-correction.....
+ Atomic number: 1 Outermost Point Core Den: 0.000000000000000000e+00
+ Atomic number: 6 Outermost Point Core Den: 2.669999999999999929e+00
+ Atomic number: 7 Outermost Point Core Den: 2.080000000000000071e+00
+ Atomic number: 8 Outermost Point Core Den: 1.760000000000000009e+00
+
+Reading data for core electron-density to be used in nonlinear core-correction.....
+ Atomic number: 1 Outermost Point Core Den: 0.000000000000000000e+00
+ Atomic number: 6 Outermost Point Core Den: 2.669999999999999929e+00
+ Atomic number: 7 Outermost Point Core Den: 2.080000000000000071e+00
+ Atomic number: 8 Outermost Point Core Den: 1.760000000000000009e+00
+initPseudoPotentialAll: Time taken for initializing core density for non-linear core correction: 5.579272199999962822e-02
+ONCVclass: Time taken for computeSparseStructureNonLocalProjectors: 1.124658400000200231e-02
+ONCVclass: Time taken for non local psp init: 3.178555679999988115e-01
+psp init, wall time: 0.386007s.
+
+initPseudopotential completed, Current maximum memory usage across all processors: 1.276399993896484375e+02 GB out of 6.935567665100097656e+02
+
+init: Time taken for kohnShamDFTOperator class initialization: 3.219593459999998686e-01
+kohnShamDFTOperator init, wall time: 0.322064s.
+KSDFT problem initialization, wall time: 23.9876s.
+ Time taken for vself field initialization for current bin: 4.096769799999933070e-02
+ Time taken for vself solver problem init for current bin: 2.530857169999976009e-01
+Time for compute rhs: 5.699041999999820973e-03
+
+initial abs. residual: 2.659374984344147652e+00 , current abs. residual: 9.823188589328435268e-11 , nsteps: 685 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.537762689999993881e-01
+ Time taken for vself solver problem init for current bin: 2.423166069999993510e-01
+Time for compute rhs: 1.035914899999923477e-02
+
+initial abs. residual: 7.848962988942803642e-01 , current abs. residual: 9.985528528641459931e-11 , nsteps: 744 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.415502179999982957e-01
+ Time taken for vself solver problem init for current bin: 2.408110860000007847e-01
+Time for compute rhs: 8.626493999997819628e-03
+
+initial abs. residual: 7.656940826698201974e-01 , current abs. residual: 9.997679320296962725e-11 , nsteps: 732 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.036611960000001886e-01
+ Time taken for vself solver problem init for current bin: 2.393120700000004319e-01
+Time for compute rhs: 8.639971000000912227e-03
+
+initial abs. residual: 7.769924189695073258e-01 , current abs. residual: 9.955368870842755652e-11 , nsteps: 748 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.421671299999999860e-01
+ Time taken for vself self energy for current bin: 2.644640999999836595e-03
+ Time taken for vself field initialization for current bin: 2.630985200000068858e-02
+ Time taken for vself solver problem init for current bin: 2.397364109999990944e-01
+Time for compute rhs: 5.312778000000406564e-03
+
+initial abs. residual: 3.126879783264845170e+00 , current abs. residual: 9.914941332626721929e-11 , nsteps: 689 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.017003379999998458e-01
+ Time taken for vself solver problem init for current bin: 2.382839230000008968e-01
+Time for compute rhs: 7.552947999997172701e-03
+
+initial abs. residual: 7.710898563541113138e-01 , current abs. residual: 9.819118847445660786e-11 , nsteps: 729 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.112526250000016148e-01
+ Time taken for vself solver problem init for current bin: 2.381187379999971654e-01
+Time for compute rhs: 7.575543999998046729e-03
+
+initial abs. residual: 7.633847029885632018e-01 , current abs. residual: 9.723469007273303761e-11 , nsteps: 748 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.613906790000029901e-01
+ Time taken for vself solver problem init for current bin: 2.404095119999993813e-01
+Time for compute rhs: 7.593178999997007850e-03
+
+initial abs. residual: 7.867732525096169383e-01 , current abs. residual: 9.554301346093728580e-11 , nsteps: 748 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.276595580000005725e-01
+ Time taken for vself self energy for current bin: 1.666055000001165354e-03
+ Time taken for vself field initialization for current bin: 2.812698400000357424e-02
+ Time taken for vself solver problem init for current bin: 2.389674109999972984e-01
+Time for compute rhs: 5.460862000006727612e-03
+
+initial abs. residual: 1.254158374484680039e+01 , current abs. residual: 9.994861036346694826e-11 , nsteps: 685 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.554248609999945074e-01
+ Time taken for vself solver problem init for current bin: 2.362063409999990427e-01
+Time for compute rhs: 8.544620999998642219e-03
+
+initial abs. residual: 7.662317276124470666e-01 , current abs. residual: 9.889742794679532037e-11 , nsteps: 726 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.765884170000063591e-01
+ Time taken for vself solver problem init for current bin: 2.378329419999971606e-01
+Time for compute rhs: 8.334361000002843411e-03
+
+initial abs. residual: 7.677120841713194199e-01 , current abs. residual: 9.878084150653146157e-11 , nsteps: 744 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.575375289999982442e-01
+ Time taken for vself solver problem init for current bin: 2.355368860000055520e-01
+Time for compute rhs: 7.813600999995173879e-03
+
+initial abs. residual: 7.676648239179739708e-01 , current abs. residual: 9.985433518189603235e-11 , nsteps: 720 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.837259860000003187e-01
+ Time taken for vself self energy for current bin: 2.093027000000802218e-03
+ Time taken for vself field initialization for current bin: 2.985885500000051707e-02
+ Time taken for vself solver problem init for current bin: 2.367352729999936400e-01
+Time for compute rhs: 5.947620000000597429e-03
+
+initial abs. residual: 2.102637609100186111e+01 , current abs. residual: 9.755529349175570815e-11 , nsteps: 709 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.044798210000010386e-01
+ Time taken for vself solver problem init for current bin: 2.347543520000030526e-01
+Time for compute rhs: 9.244947999995645205e-03
+
+initial abs. residual: 8.699809193696769194e-01 , current abs. residual: 9.793160258132499448e-11 , nsteps: 769 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.351201440000011189e-01
+ Time taken for vself solver problem init for current bin: 2.342910289999977635e-01
+Time for compute rhs: 8.820786000001135108e-03
+
+initial abs. residual: 8.719562108809140177e-01 , current abs. residual: 9.910440795553673890e-11 , nsteps: 746 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.609281919999958177e-01
+ Time taken for vself solver problem init for current bin: 2.353379879999977220e-01
+Time for compute rhs: 8.844897999999545846e-03
+
+initial abs. residual: 8.683927177064195702e-01 , current abs. residual: 9.987167580148923974e-11 , nsteps: 768 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.282560140000043702e-01
+ Time taken for vself self energy for current bin: 3.049993999994171645e-03
+ Time taken for vself field initialization for current bin: 2.301346000000137337e-02
+ Time taken for vself solver problem init for current bin: 2.393917220000005841e-01
+Time for compute rhs: 5.904524999998272961e-03
+
+initial abs. residual: 3.201972402038272936e+00 , current abs. residual: 9.663782283888435048e-11 , nsteps: 646 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.200703930000003083e-01
+ Time taken for vself solver problem init for current bin: 2.342355359999999109e-01
+Time for compute rhs: 7.900799999994490008e-03
+
+initial abs. residual: 8.681205227838395544e-01 , current abs. residual: 9.801608877561126984e-11 , nsteps: 685 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.344200330000063559e-01
+ Time taken for vself solver problem init for current bin: 2.352934270000019978e-01
+Time for compute rhs: 8.648168999997096762e-03
+
+initial abs. residual: 8.579208875405035517e-01 , current abs. residual: 9.892428803895975408e-11 , nsteps: 681 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.571974359999984472e-01
+ Time taken for vself solver problem init for current bin: 2.339146710000008511e-01
+Time for compute rhs: 7.612692999998671439e-03
+
+initial abs. residual: 8.642725238710089464e-01 , current abs. residual: 9.709934842545399346e-11 , nsteps: 686 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.430501269999965075e-01
+ Time taken for vself self energy for current bin: 1.922311999997816656e-03
+ Time taken for vself field initialization for current bin: 3.280785400000496566e-02
+ Time taken for vself solver problem init for current bin: 2.379954210000008175e-01
+Time for compute rhs: 5.770015999999600353e-03
+
+initial abs. residual: 2.354697222906501075e+00 , current abs. residual: 9.937563884163406792e-11 , nsteps: 648 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.027076310000026638e-01
+ Time taken for vself solver problem init for current bin: 2.378757899999968117e-01
+Time for compute rhs: 8.454576000005431524e-03
+
+initial abs. residual: 8.546173813756304805e-01 , current abs. residual: 9.642945538896115752e-11 , nsteps: 693 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.442011119999989432e-01
+ Time taken for vself solver problem init for current bin: 2.381935879999943495e-01
+Time for compute rhs: 8.104507999995291812e-03
+
+initial abs. residual: 8.560384252803884264e-01 , current abs. residual: 9.957826457804779629e-11 , nsteps: 676 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.181275820000010413e-01
+ Time taken for vself solver problem init for current bin: 2.382790349999979185e-01
+Time for compute rhs: 8.043885000006412156e-03
+
+initial abs. residual: 8.582010245926234848e-01 , current abs. residual: 9.767311481255506241e-11 , nsteps: 689 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.448322969999949805e-01
+ Time taken for vself self energy for current bin: 2.464885000001970639e-03
+ Time taken for vself field initialization for current bin: 4.165015399999560941e-02
+ Time taken for vself solver problem init for current bin: 2.396236440000052426e-01
+Time for compute rhs: 5.893198000002541903e-03
+
+initial abs. residual: 8.745946665179975099e+00 , current abs. residual: 9.851153410331925076e-11 , nsteps: 640 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.809394289999985972e-01
+ Time taken for vself solver problem init for current bin: 2.392212779999951522e-01
+Time for compute rhs: 9.307608000000300308e-03
+
+initial abs. residual: 8.594852182667822582e-01 , current abs. residual: 9.724444216599997244e-11 , nsteps: 675 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.301692309999978647e-01
+ Time taken for vself solver problem init for current bin: 2.394303869999987455e-01
+Time for compute rhs: 9.063271999998789852e-03
+
+initial abs. residual: 8.654916767972109515e-01 , current abs. residual: 9.732081663177428790e-11 , nsteps: 676 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.390293439999950920e-01
+ Time taken for vself solver problem init for current bin: 2.376009130000014125e-01
+Time for compute rhs: 9.047335999994743361e-03
+
+initial abs. residual: 8.516579646983313268e-01 , current abs. residual: 9.772114302014398723e-11 , nsteps: 666 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.138386069999995698e-01
+ Time taken for vself self energy for current bin: 3.446218000000556003e-03
+ Time taken for vself field initialization for current bin: 3.003284100000058743e-02
+ Time taken for vself solver problem init for current bin: 2.401194229999958907e-01
+Time for compute rhs: 5.781041000005870956e-03
+
+initial abs. residual: 6.570205254819936336e+00 , current abs. residual: 9.943954894258437196e-11 , nsteps: 672 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.333595429999988369e-01
+ Time taken for vself solver problem init for current bin: 2.402948599999987778e-01
+Time for compute rhs: 9.274266000005582100e-03
+
+initial abs. residual: 1.127707377309945080e+00 , current abs. residual: 9.683069664418628047e-11 , nsteps: 729 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.885474049999956492e-01
+ Time taken for vself solver problem init for current bin: 2.402040750000011826e-01
+Time for compute rhs: 8.997221999997861985e-03
+
+initial abs. residual: 1.162596472860273122e+00 , current abs. residual: 9.923732636732483335e-11 , nsteps: 732 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.865430570000029320e-01
+ Time taken for vself solver problem init for current bin: 2.405613599999938401e-01
+Time for compute rhs: 9.453318000005594968e-03
+
+initial abs. residual: 1.184562272049929144e+00 , current abs. residual: 9.615959671557909103e-11 , nsteps: 703 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.675865169999980253e-01
+ Time taken for vself self energy for current bin: 3.008993999998210711e-03
+ Time taken for vself field initialization for current bin: 3.275693900000220538e-02
+ Time taken for vself solver problem init for current bin: 2.389520440000012513e-01
+Time for compute rhs: 5.538346000001581615e-03
+
+initial abs. residual: 3.537980296424087623e+00 , current abs. residual: 9.849850897158697396e-11 , nsteps: 742 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 7.925300249999978064e-01
+ Time taken for vself solver problem init for current bin: 2.394915690000019026e-01
+Time for compute rhs: 8.656223999999212992e-03
+
+initial abs. residual: 1.015000778981500096e+00 , current abs. residual: 9.681714234165994635e-11 , nsteps: 797 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.661305839999968725e-01
+ Time taken for vself solver problem init for current bin: 2.394006130000008170e-01
+Time for compute rhs: 8.589041000000463555e-03
+
+initial abs. residual: 1.026074280387241799e+00 , current abs. residual: 9.784563498805015853e-11 , nsteps: 786 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.400019150000019863e-01
+ Time taken for vself solver problem init for current bin: 2.393748710000025426e-01
+Time for compute rhs: 8.599165999996216669e-03
+
+initial abs. residual: 1.002239803783762317e+00 , current abs. residual: 9.687034392386752637e-11 , nsteps: 794 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 8.580599329999998304e-01
+ Time taken for vself self energy for current bin: 2.780671000003565041e-03
+ Time taken for vself field initialization for current bin: 2.923794800000223404e-02
+ Time taken for vself solver problem init for current bin: 2.401195600000036734e-01
+Time for compute rhs: 6.395169000001033055e-03
+
+initial abs. residual: 3.521619305689057122e-01 , current abs. residual: 9.955925153391211820e-11 , nsteps: 535 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 5.748861219999952255e-01
+ Time taken for vself solver problem init for current bin: 2.374971859999988055e-01
+Time for compute rhs: 9.446084999993331621e-03
+
+initial abs. residual: 1.464725739524793402e-01 , current abs. residual: 9.983170381543631527e-11 , nsteps: 578 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.218602229999987685e-01
+ Time taken for vself solver problem init for current bin: 2.370681210000071815e-01
+Time for compute rhs: 9.057536000000254717e-03
+
+initial abs. residual: 1.452336669974534922e-01 , current abs. residual: 9.613739545436739498e-11 , nsteps: 579 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.253435610000082079e-01
+ Time taken for vself solver problem init for current bin: 2.376380879999970830e-01
+Time for compute rhs: 9.140021999996861268e-03
+
+initial abs. residual: 1.394309148386096431e-01 , current abs. residual: 9.584625313067813451e-11 , nsteps: 578 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.216509540000032530e-01
+ Time taken for vself self energy for current bin: 2.733331999991150951e-03
+ Time taken for vself field initialization for current bin: 2.489319500000419794e-02
+ Time taken for vself solver problem init for current bin: 2.372194919999941476e-01
+Time for compute rhs: 5.617931000003295594e-03
+
+initial abs. residual: 5.776570122737655355e-01 , current abs. residual: 9.821956193730149673e-11 , nsteps: 537 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 5.747120710000075405e-01
+ Time taken for vself solver problem init for current bin: 2.340450760000010177e-01
+Time for compute rhs: 7.823864999991769764e-03
+
+initial abs. residual: 1.466235506891903906e-01 , current abs. residual: 9.965380442699972959e-11 , nsteps: 589 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.378914020000081564e-01
+ Time taken for vself solver problem init for current bin: 2.340719289999952935e-01
+Time for compute rhs: 8.853879000000119959e-03
+
+initial abs. residual: 1.436018441434759318e-01 , current abs. residual: 9.962486015715718362e-11 , nsteps: 586 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.241989179999904991e-01
+ Time taken for vself solver problem init for current bin: 2.329060309999988476e-01
+Time for compute rhs: 7.444435000010685144e-03
+
+initial abs. residual: 1.424726555337154366e-01 , current abs. residual: 9.593663988540757372e-11 , nsteps: 582 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.304914130000014438e-01
+ Time taken for vself self energy for current bin: 2.069629000004624686e-03
+ Time taken for vself field initialization for current bin: 2.514384900000266043e-02
+ Time taken for vself solver problem init for current bin: 2.376343969999936689e-01
+Time for compute rhs: 5.642458999986388335e-03
+
+initial abs. residual: 7.004479043236727653e-01 , current abs. residual: 9.815314018534728553e-11 , nsteps: 543 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 5.905186780000093449e-01
+ Time taken for vself solver problem init for current bin: 2.347437069999926962e-01
+Time for compute rhs: 8.858207000002948917e-03
+
+initial abs. residual: 1.421659776660996466e-01 , current abs. residual: 9.619138545343595594e-11 , nsteps: 595 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.334965269999912607e-01
+ Time taken for vself solver problem init for current bin: 2.364470579999959909e-01
+Time for compute rhs: 8.492129000003956207e-03
+
+initial abs. residual: 1.389072191456718064e-01 , current abs. residual: 9.814344606226398691e-11 , nsteps: 580 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.348222830000054273e-01
+ Time taken for vself solver problem init for current bin: 2.378289929999937158e-01
+Time for compute rhs: 8.637988999993240213e-03
+
+initial abs. residual: 1.460991122773956374e-01 , current abs. residual: 9.833687657091942490e-11 , nsteps: 593 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.434770989999947233e-01
+ Time taken for vself self energy for current bin: 2.515899000002264074e-03
+ Time taken for vself field initialization for current bin: 2.873204399999451653e-02
+ Time taken for vself solver problem init for current bin: 2.356883780000060824e-01
+Time for compute rhs: 6.129397000009362273e-03
+
+initial abs. residual: 4.557831099140920439e-01 , current abs. residual: 9.695272287552986829e-11 , nsteps: 563 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 5.974840739999933703e-01
+ Time taken for vself solver problem init for current bin: 2.337690869999988763e-01
+Time for compute rhs: 8.779007999990540156e-03
+
+initial abs. residual: 1.459700309204711721e-01 , current abs. residual: 9.889151937843691233e-11 , nsteps: 603 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.477639600000060227e-01
+ Time taken for vself solver problem init for current bin: 2.342764289999905714e-01
+Time for compute rhs: 8.404823000006445000e-03
+
+initial abs. residual: 1.450657361468030981e-01 , current abs. residual: 9.822348990281278837e-11 , nsteps: 585 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.252256469999935007e-01
+ Time taken for vself solver problem init for current bin: 2.347936520000075689e-01
+Time for compute rhs: 8.436350000010861550e-03
+
+initial abs. residual: 1.466946807345066439e-01 , current abs. residual: 9.654613636264247938e-11 , nsteps: 591 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.354664299999939203e-01
+ Time taken for vself self energy for current bin: 2.508004999995705475e-03
+Nuclear self-potential solve, wall time: 51.581s.
+Nuclear self-potential solve, wall time: 51.5813s.
+initLocalPSP, max psp tail considered: 1.000000000000000000e+01
+initLocalPSP: Time taken for init1: 1.535904169999895430e-01
+initLocalPSP: Time taken for init2: 9.657014599999058646e-02
+initLocalPSP: Time taken for init3: 6.582386499999870466e-02
+initLocalPSP, max psp tail considered: 1.000000000000000000e+01
+initLocalPSP: Time taken for init1: 1.264558499999992591e-01
+initLocalPSP: Time taken for init2: 9.666753900000912836e-02
+initLocalPSP: Time taken for init3: 6.785411899998905483e-02
+Init local PSP, wall time: 0.608344s.
+
+************************Begin Self-Consistent-Field Iteration:  1 ***********************
+density mixing, wall time: 1.557e-06s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 9.798846000009575619e-03
+
+initial abs. residual: 3.583721925907362160e-01 , current abs. residual: 9.904414029693674688e-11 , nsteps: 1488 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 1.385859684999999786e+00
+phiTot solve, wall time: 1.39708s.
+VEff Computation, wall time: 0.0321839s.
+VEff Computation Lower Quad, wall time: 0.211471s.
+Hamiltonian Matrix Computation, wall time: 8.49887s.
+Beginning Chebyshev filter pass 1
+kPoint: 0
+Lanczos k-step Upper Bound, wall time: 1.61077s.
+upper bound of unwanted spectrum:  2.1822000000e+04
+lower bound of unwanted spectrum:  7.4931197191e+01
+Chebyshev polynomial degree: 217
+
+Region: Benchmark
+Group: 1
++------------------------------------------+---------+------------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+-----------+-----------+-----------+------------+-----------+-----------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+
+|                   Event                  | Counter |   cn1:0:0  |   cn1:1:1  |   cn1:2:2  |   cn1:3:3  |   cn1:4:4  |   cn1:5:5  |   cn1:6:6  | cn1:10:10 |  cn1:13:13 |  cn1:14:14 |  cn1:18:18 |  cn1:22:22 |  cn1:23:23 |  cn2:48:0 |  cn2:49:1 |  cn2:50:2 |  cn2:51:3  |  cn2:52:4 |  cn2:53:5 |  cn2:54:6  |  cn2:55:7  |  cn2:56:8  |  cn2:57:9 |  cn2:58:10 |  cn2:59:11 |  cn2:60:12 |  cn2:61:13 |  cn2:62:14 |  cn2:63:15 | cn2:64:16 |  cn2:65:17 |  cn2:66:18 |  cn2:67:19 |  cn2:68:20 |  cn2:69:21 |  cn2:70:22 | cn2:71:23 |  cn2:72:24 |  cn2:73:25 |  cn2:74:26 |  cn2:75:27 |  cn2:76:28 |  cn2:77:29 |  cn2:78:30 |  cn2:79:31 |  cn2:80:32 |  cn2:81:33 |  cn2:82:34 |  cn2:83:35 |  cn2:84:36 |  cn2:85:37 |  cn2:86:38 |  cn2:87:39 |  cn2:88:40 |  cn2:89:41 |  cn2:90:42 |  cn2:91:43 |  cn2:92:44 |  cn2:93:45 |  cn2:94:46 |  cn2:95:47 |
++------------------------------------------+---------+------------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+-----------+-----------+-----------+------------+-----------+-----------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+
+|               Region calls               |   CTR   |          1 |          1 |          1 |          1 |          1 |          1 |          1 |         1 |          1 |          1 |          1 |          1 |          1 |         1 |         1 |         1 |          1 |         1 |         1 |          1 |          1 |          1 |         1 |          1 |          1 |          1 |          1 |          1 |          1 |         1 |          1 |          1 |          1 |          1 |          1 |          1 |         1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |          1 |
+|             INSTR_RETIRED_ANY            |  FIXC0  | 1560693000 | 1657389000 | 1414596000 | 1159682000 | 1500838000 | 1417327000 | 1129632000 | 549912500 | 1352116000 | 1427614000 | 1088408000 | 1214947000 | 1070387000 | 935305100 | 743227300 | 957681200 | 1151080000 | 668310400 | 805042000 | 1117209000 | 1065862000 | 1211705000 | 762398200 | 1166290000 | 1634961000 | 1486839000 | 1416856000 | 1051215000 | 1270416000 | 887129400 | 1028506000 | 1356903000 | 1595369000 | 1353371000 | 1495255000 | 1194519000 | 799754400 | 1351317000 | 1975671000 | 1499368000 | 1684656000 | 2137099000 | 1947096000 | 1741990000 | 1554254000 | 1275210000 | 1700653000 | 1633506000 | 1245360000 | 1464958000 | 1518145000 | 1597819000 | 2002302000 | 1304361000 | 1597461000 | 1354419000 | 1888536000 | 1967494000 | 2038885000 | 1733292000 | 2167329000 |
+|           CPU_CLK_UNHALTED_CORE          |  FIXC1  |  739621300 |  787440100 |  684600000 |  574544900 |  718697600 |  681919000 |  559759400 | 480538800 |  669118800 |  701180900 |  551478800 |  607246900 |  542398700 | 487436500 | 394887600 | 494361800 |  577220600 | 385997400 | 425490200 |  565365600 |  537744100 |  600732800 | 399339500 |  573410900 |  779868700 |  714434700 |  679395900 |  525443800 |  625241100 | 455873400 |  521439200 |  654210600 |  762789400 |  651439900 |  715334100 |  588737700 | 413053800 |  654240300 |  926829100 |  719119800 |  800670800 |  997025800 |  915584300 |  822412100 |  742857000 |  625389500 |  817641400 |  783382500 |  611268400 |  708579300 |  734124900 |  757682600 |  937026200 |  641462600 |  767607800 |  656539100 |  896265400 |  925960600 |  955353600 |  816741600 | 1009003000 |
+|           CPU_CLK_UNHALTED_REF           |  FIXC2  |  646216400 |  686236000 |  604385600 |  515582600 |  630333400 |  598913600 |  504225200 | 500426400 |  601468000 |  625509000 |  504697900 |  552643100 |  497955200 | 451096700 | 370508300 | 457710400 |  526006600 | 363490700 | 400754200 |  516713900 |  493351000 |  546899900 | 373897900 |  513528700 |  681367900 |  625372300 |  596111400 |  476222400 |  562773100 | 421543200 |  478080000 |  578658400 |  667087300 |  573003000 |  628676600 |  530534800 | 382020800 |  578371600 |  800934800 |  632525200 |  699168100 |  859701700 |  791442700 |  713884000 |  652034000 |  560482400 |  723991400 |  693079400 |  548055500 |  629285000 |  653258200 |  661741800 |  810046100 |  571242400 |  679319300 |  582658100 |  774517600 |  799961200 |  823879600 |  709397500 |  868835600 |
+|              PWR_PKG_ENERGY              |   PWR0  |    51.6611 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   36.7004 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    45.2011 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|              PWR_DRAM_ENERGY             |   PWR3  |     7.2529 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |    5.1012 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |     3.3825 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+| FP_ARITH_INST_RETIRED_128B_PACKED_DOUBLE |   PMC0  |          0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |         0 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|    FP_ARITH_INST_RETIRED_SCALAR_DOUBLE   |   PMC1  |     425763 |     425751 |     425749 |     449077 |     402419 |     431579 |     437411 |    414083 |     425747 |     402419 |     425747 |     443243 |     419915 |    437429 |    408253 |    443245 |     425747 |    414085 |    431581 |     419915 |     425747 |     449075 |    402419 |     425749 |     425749 |     431581 |     425749 |     449077 |     402419 |    419915 |     437411 |     425749 |     425747 |     425749 |     419917 |     419917 |    443245 |     425763 |     425747 |     425747 |     431579 |     425749 |     425747 |     425747 |     425749 |     425749 |     443243 |     402421 |     449075 |     414083 |     449075 |     408251 |     425747 |     431579 |     408251 |     443243 |     425747 |     425747 |     425747 |     425747 |     431579 |
+| FP_ARITH_INST_RETIRED_256B_PACKED_DOUBLE |   PMC2  |      64752 |      78288 |      81216 |      74640 |      71264 |      68928 |      55408 |     38320 |      54736 |      53952 |      54320 |      47200 |      46112 |     35168 |     48448 |     59360 |      50384 |     60320 |     66496 |      44688 |      50928 |      34128 |     63296 |      75984 |      65152 |      66080 |      67712 |      78832 |      42016 |     62528 |      45408 |      67344 |      66528 |      71600 |      58736 |      36352 |     78336 |      56864 |      42496 |      46688 |      43520 |      57008 |      62240 |      66208 |      62896 |      70064 |      43584 |      24304 |      40944 |      57520 |      47152 |      63104 |      43376 |      50560 |      13056 |      49760 |      46160 |      27536 |      49920 |      55536 |          0 |
+| FP_ARITH_INST_RETIRED_512B_PACKED_DOUBLE |   PMC3  |   66694270 |   66659880 |   69834700 |   76110820 |   64595330 |   67540750 |   75859060 |  99138430 |   83878110 |   78971740 |   93504970 |   95383940 |   85650220 |  89889990 |  80976860 |  94938300 |   88200140 |  83007640 |  92931100 |   92828760 |   93677940 |   96962590 |  80603380 |   72310560 |   66645480 |   67533070 |   66626760 |   78626340 |   78940470 |  80014600 |   84136750 |   68242210 |   66646990 |   66626420 |   68370490 |   76813610 |  75993400 |   71125260 |   66625320 |   71376000 |   71225010 |   66652200 |   66639340 |   66628390 |   71403410 |   79951340 |   88131230 |   79628520 |   80846540 |   77463000 |   84417220 |   65485010 |   66628390 |   76492900 |   79001850 |   75690700 |   66614570 |   66628390 |   66609500 |   66607490 |   67514640 |
+|               CAS_COUNT_RD               | MBOX0C0 |   12905430 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   9553421 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    8286025 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_WR               | MBOX0C1 |    6936532 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   4745602 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    4118121 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_RD               | MBOX1C0 |   12925600 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   9548551 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    8287114 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_WR               | MBOX1C1 |    6964787 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   4749295 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    4120793 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_RD               | MBOX2C0 |   12910790 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   9552563 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    8293986 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_WR               | MBOX2C1 |    6945989 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   4748988 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    4138629 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_RD               | MBOX3C0 |   12736150 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   9528452 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    8265581 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_WR               | MBOX3C1 |    6933784 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   4753443 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    4141518 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_RD               | MBOX4C0 |   12743520 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   9531521 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    8269240 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_WR               | MBOX4C1 |    6931974 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   4757094 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    4157489 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_RD               | MBOX5C0 |   12726500 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   9531371 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    8269613 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
+|               CAS_COUNT_WR               | MBOX5C1 |    6913601 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |   4761180 |         0 |         0 |          0 |         0 |         0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |          0 |          0 |          0 |          0 |          0 |          0 |         0 |    4165420 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |          0 |
++------------------------------------------+---------+------------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+-----------+-----------+-----------+------------+-----------+-----------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+-----------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+------------+
+
++-----------------------------------------------+---------+-------------+-----------+------------+--------------+
+|                     Event                     | Counter |     Sum     |    Min    |     Max    |      Avg     |
++-----------------------------------------------+---------+-------------+-----------+------------+--------------+
+|               Region calls STAT               |   CTR   |          61 |         1 |          1 |            1 |
+|             INSTR_RETIRED_ANY STAT            |  FIXC0  | 84079926500 | 549912500 | 2167329000 | 1.378359e+09 |
+|           CPU_CLK_UNHALTED_CORE STAT          |  FIXC1  | 41050562200 | 385997400 | 1009003000 | 6.729600e+08 |
+|           CPU_CLK_UNHALTED_REF STAT           |  FIXC2  | 36501815100 | 363490700 |  868835600 | 5.983904e+08 |
+|              PWR_PKG_ENERGY STAT              |   PWR0  |    133.5626 |         0 |    51.6611 |       2.1896 |
+|              PWR_DRAM_ENERGY STAT             |   PWR3  |     15.7366 |         0 |     7.2529 |       0.2580 |
+| FP_ARITH_INST_RETIRED_128B_PACKED_DOUBLE STAT |   PMC0  |           0 |         0 |          0 |            0 |
+|    FP_ARITH_INST_RETIRED_SCALAR_DOUBLE STAT   |   PMC1  |    26011485 |    402419 |     449077 |  426417.7869 |
+| FP_ARITH_INST_RETIRED_256B_PACKED_DOUBLE STAT |   PMC2  |     3305456 |         0 |      81216 |   54187.8033 |
+| FP_ARITH_INST_RETIRED_512B_PACKED_DOUBLE STAT |   PMC3  |  4674752290 |  64595330 |   99138430 | 7.663528e+07 |
+|               CAS_COUNT_RD STAT               | MBOX0C0 |    30744876 |         0 |   12905430 |  504014.3607 |
+|               CAS_COUNT_WR STAT               | MBOX0C1 |    15800255 |         0 |    6936532 |  259020.5738 |
+|               CAS_COUNT_RD STAT               | MBOX1C0 |    30761265 |         0 |   12925600 |  504283.0328 |
+|               CAS_COUNT_WR STAT               | MBOX1C1 |    15834875 |         0 |    6964787 |  259588.1148 |
+|               CAS_COUNT_RD STAT               | MBOX2C0 |    30757339 |         0 |   12910790 |  504218.6721 |
+|               CAS_COUNT_WR STAT               | MBOX2C1 |    15833606 |         0 |    6945989 |  259567.3115 |
+|               CAS_COUNT_RD STAT               | MBOX3C0 |    30530183 |         0 |   12736150 |  500494.8033 |
+|               CAS_COUNT_WR STAT               | MBOX3C1 |    15828745 |         0 |    6933784 |  259487.6230 |
+|               CAS_COUNT_RD STAT               | MBOX4C0 |    30544281 |         0 |   12743520 |  500725.9180 |
+|               CAS_COUNT_WR STAT               | MBOX4C1 |    15846557 |         0 |    6931974 |  259779.6230 |
+|               CAS_COUNT_RD STAT               | MBOX5C0 |    30527484 |         0 |   12726500 |  500450.5574 |
+|               CAS_COUNT_WR STAT               | MBOX5C1 |    15840201 |         0 |    6913601 |  259675.4262 |
++-----------------------------------------------+---------+-------------+-----------+------------+--------------+
+
++-----------------------------------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+|               Metric              |   cn1:0:0  |  cn1:1:1  |  cn1:2:2  |  cn1:3:3  |  cn1:4:4  |  cn1:5:5  |  cn1:6:6  | cn1:10:10 | cn1:13:13 | cn1:14:14 | cn1:18:18 | cn1:22:22 | cn1:23:23 |  cn2:48:0  |  cn2:49:1 |  cn2:50:2 |  cn2:51:3 |  cn2:52:4 |  cn2:53:5 |  cn2:54:6 |  cn2:55:7 |  cn2:56:8 |  cn2:57:9 | cn2:58:10 | cn2:59:11 | cn2:60:12 | cn2:61:13 | cn2:62:14 | cn2:63:15 | cn2:64:16 | cn2:65:17 | cn2:66:18 | cn2:67:19 | cn2:68:20 | cn2:69:21 | cn2:70:22 | cn2:71:23 |  cn2:72:24 | cn2:73:25 | cn2:74:26 | cn2:75:27 | cn2:76:28 | cn2:77:29 | cn2:78:30 | cn2:79:31 | cn2:80:32 | cn2:81:33 | cn2:82:34 | cn2:83:35 | cn2:84:36 | cn2:85:37 | cn2:86:38 | cn2:87:39 | cn2:88:40 | cn2:89:41 | cn2:90:42 | cn2:91:43 | cn2:92:44 | cn2:93:45 | cn2:94:46 | cn2:95:47 |
++-----------------------------------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+|        Runtime (RDTSC) [s]        |     0.2254 |    0.2397 |    0.2135 |    0.1844 |    0.2212 |    0.2110 |    0.1820 |    0.1855 |    0.2138 |    0.2208 |    0.1842 |    0.1987 |    0.1792 |     0.1622 |    0.1371 |    0.1661 |    0.1888 |    0.1367 |    0.1481 |    0.1853 |    0.1777 |    0.1947 |    0.1388 |    0.1829 |    0.2387 |    0.2199 |    0.2106 |    0.1712 |    0.2015 |    0.1536 |    0.1741 |    0.2058 |    0.2354 |    0.2041 |    0.2221 |    0.1883 |    0.1413 |     0.2041 |    0.2789 |    0.2239 |    0.2464 |    0.2974 |    0.2762 |    0.2493 |    0.2291 |    0.2007 |    0.2587 |    0.2439 |    0.1951 |    0.2227 |    0.2312 |    0.2311 |    0.2842 |    0.2057 |    0.2398 |    0.2057 |    0.2705 |    0.2802 |    0.2862 |    0.2478 |    0.3014 |
+|        Runtime unhalted [s]       |     0.2465 |    0.2625 |    0.2282 |    0.1915 |    0.2396 |    0.2273 |    0.1866 |    0.1602 |    0.2230 |    0.2337 |    0.1838 |    0.2024 |    0.1808 |     0.1625 |    0.1316 |    0.1648 |    0.1924 |    0.1287 |    0.1418 |    0.1884 |    0.1792 |    0.2002 |    0.1331 |    0.1911 |    0.2600 |    0.2381 |    0.2265 |    0.1751 |    0.2084 |    0.1520 |    0.1738 |    0.2181 |    0.2543 |    0.2171 |    0.2384 |    0.1962 |    0.1377 |     0.2181 |    0.3089 |    0.2397 |    0.2669 |    0.3323 |    0.3052 |    0.2741 |    0.2476 |    0.2085 |    0.2725 |    0.2611 |    0.2037 |    0.2362 |    0.2447 |    0.2526 |    0.3123 |    0.2138 |    0.2559 |    0.2188 |    0.2987 |    0.3086 |    0.3184 |    0.2722 |    0.3363 |
+|            Clock [MHz]            |  3433.8014 | 3442.6062 | 3398.3266 | 3343.2483 | 3420.6436 | 3415.9486 | 3330.5647 | 2880.8439 | 3337.5977 | 3363.1040 | 3278.2352 | 3296.5848 | 3267.9239 |  3241.7476 | 3197.5509 | 3240.3803 | 3292.2474 | 3185.5138 | 3185.3136 | 3282.6102 | 3270.1016 | 3295.4493 | 3204.2753 | 3349.9797 | 3433.7587 | 3427.4017 | 3419.3014 | 3310.0950 | 3333.1485 | 3244.4675 | 3272.2328 | 3391.8509 | 3430.5125 | 3410.8219 | 3413.6148 | 3329.2708 | 3243.8472 |  3393.6812 | 3471.7158 | 3410.7749 | 3435.6947 | 3479.2094 | 3470.6502 | 3456.0006 | 3418.0355 | 3347.5704 | 3388.2176 | 3391.0333 | 3346.1764 | 3378.1595 | 3371.5240 | 3434.9744 | 3470.4303 | 3368.9292 | 3390.0581 | 3380.5515 | 3471.7286 | 3472.6830 | 3478.8844 | 3453.9594 | 3484.1431 |
+|                CPI                |     0.4739 |    0.4751 |    0.4840 |    0.4954 |    0.4789 |    0.4811 |    0.4955 |    0.8738 |    0.4949 |    0.4912 |    0.5067 |    0.4998 |    0.5067 |     0.5212 |    0.5313 |    0.5162 |    0.5015 |    0.5776 |    0.5285 |    0.5061 |    0.5045 |    0.4958 |    0.5238 |    0.4917 |    0.4770 |    0.4805 |    0.4795 |    0.4998 |    0.4922 |    0.5139 |    0.5070 |    0.4821 |    0.4781 |    0.4813 |    0.4784 |    0.4929 |    0.5165 |     0.4842 |    0.4691 |    0.4796 |    0.4753 |    0.4665 |    0.4702 |    0.4721 |    0.4780 |    0.4904 |    0.4808 |    0.4796 |    0.4908 |    0.4837 |    0.4836 |    0.4742 |    0.4680 |    0.4918 |    0.4805 |    0.4847 |    0.4746 |    0.4706 |    0.4686 |    0.4712 |    0.4656 |
+|             Energy [J]            |    51.6611 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |    36.7004 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |    45.2011 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|             Power [W]             |   229.1751 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |   226.2175 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |   221.4416 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|          Energy DRAM [J]          |     7.2529 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     5.1012 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     3.3825 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|           Power DRAM [W]          |    32.1748 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |    31.4433 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |    16.5710 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|            DP [MFLOP/s]           |  2369.9503 | 2227.9061 | 2619.9045 | 3306.0602 | 2339.2016 | 2563.8472 | 3337.2051 | 4279.4701 | 3141.4907 | 2863.7187 | 4064.7530 | 3843.4232 | 3826.0396 |  4436.1452 | 4728.8972 | 4576.0220 | 3741.4092 | 4862.6643 | 5024.3835 | 4010.8835 | 4221.2272 | 3986.5366 | 4649.0780 | 3166.3851 | 2236.1904 | 2459.5708 | 2534.6840 | 3677.9915 | 3137.6293 | 4171.6263 | 3868.6457 | 2656.1748 | 2268.0428 | 2614.9586 | 2465.5296 | 3266.4762 | 4308.6448 |  2790.7590 | 1913.3959 | 2553.2450 | 2314.6484 | 1794.9118 | 1932.4443 | 2140.7192 | 2496.5279 | 3190.2582 | 2727.6704 | 2613.7722 | 3318.8177 | 2785.9781 | 2923.3646 | 2269.9825 | 1877.7099 | 2977.9683 | 2637.5336 | 2947.5132 | 1972.3149 | 1903.9095 | 1863.9363 | 2153.0904 | 1793.1739 |
+|          AVX DP [MFLOP/s]         |  2368.0615 | 2226.1298 | 2617.9107 | 3303.6249 | 2337.3824 | 2561.8020 | 3334.8024 | 4277.2374 | 3139.4995 | 2861.8964 | 4062.4415 | 3841.1925 | 3823.6970 |  4433.4490 | 4725.9198 | 4573.3539 | 3739.1537 | 4859.6351 | 5021.4695 | 4008.6174 | 4218.8312 | 3984.2304 | 4646.1796 | 3164.0577 | 2234.4070 | 2457.6085 | 2532.6621 | 3675.3688 | 3135.6317 | 4168.8926 | 3866.1340 | 2654.1060 | 2266.2340 | 2612.8727 | 2463.6390 | 3264.2462 | 4305.5073 |  2788.6731 | 1911.8693 | 2551.3434 | 2312.8971 | 1793.4804 | 1930.9030 | 2139.0116 | 2494.6694 | 3188.1370 | 2725.9571 | 2612.1224 | 3316.5155 | 2784.1184 | 2921.4225 | 2268.2158 | 1876.2118 | 2975.8703 | 2635.8311 | 2945.3579 | 1970.7410 | 1902.3903 | 1862.4488 | 2151.3722 | 1791.7423 |
+|          Packed [MUOPS/s]         |   296.1513 |  278.4295 |  327.4290 |  413.1555 |  292.3339 |  320.3886 |  417.0025 |  534.7580 |  392.5654 |  357.8592 |  507.9526 |  480.2678 |  478.0907 |   554.2895 |  590.9166 |  571.8479 |  467.5277 |  607.6750 |  627.9082 |  501.1978 |  527.4972 |  498.1164 |  581.0004 |  395.7149 |  279.4373 |  307.3513 |  316.7435 |  459.6513 |  392.0582 |  521.3151 |  483.3971 |  331.9269 |  283.4206 |  326.7845 |  308.0871 |  408.1273 |  538.4657 |   348.7234 |  239.0599 |  319.0222 |  289.2004 |  224.2809 |  241.4755 |  267.5092 |  311.9710 |  398.6917 |  340.8289 |  326.5651 |  414.6694 |  348.1440 |  365.2798 |  283.6635 |  234.6028 |  372.1067 |  329.5061 |  368.2907 |  246.4279 |  237.8479 |  232.8933 |  269.0336 |  223.9678 |
+|          Scalar [MUOPS/s]         |     1.8887 |    1.7762 |    1.9939 |    2.4354 |    1.8192 |    2.0452 |    2.4027 |    2.2327 |    1.9913 |    1.8223 |    2.3115 |    2.2307 |    2.3427 |     2.6963 |    2.9774 |    2.6682 |    2.2555 |    3.0292 |    2.9140 |    2.2661 |    2.3961 |    2.3062 |    2.8984 |    2.3274 |    1.7834 |    1.9623 |    2.0220 |    2.6227 |    1.9976 |    2.7337 |    2.5117 |    2.0688 |    1.8087 |    2.0859 |    1.8906 |    2.2301 |    3.1375 |     2.0858 |    1.5267 |    1.9017 |    1.7513 |    1.4314 |    1.5413 |    1.7077 |    1.8585 |    2.1212 |    1.7133 |    1.6499 |    2.3022 |    1.8596 |    1.9421 |    1.7667 |    1.4981 |    2.0981 |    1.7025 |    2.1553 |    1.5739 |    1.5192 |    1.4875 |    1.7182 |    1.4317 |
+|  Memory read bandwidth [MBytes/s] | 21846.4540 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 | 22582.8968 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 | 15573.9204 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|  Memory read data volume [GBytes] |     4.9247 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     3.6637 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     3.1790 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+| Memory write bandwidth [MBytes/s] | 11818.3083 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 | 11249.1049 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |  7788.9011 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+| Memory write data volume [GBytes] |     2.6641 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     1.8250 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     1.5899 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|    Memory bandwidth [MBytes/s]    | 33664.7623 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 | 33832.0016 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 | 23362.8215 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|    Memory data volume [GBytes]    |     7.5888 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     5.4887 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     4.7689 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+| Operational intensity [FLOP/Byte] |     0.0704 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     0.1311 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |     0.1195 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |         0 |
+|      Vectorization ratio [%]      |    99.3663 |   99.3661 |   99.3947 |   99.4140 |   99.3816 |   99.3657 |   99.4271 |   99.5842 |   99.4953 |   99.4934 |   99.5470 |   99.5377 |   99.5124 |    99.5159 |   99.4987 |   99.5356 |   99.5199 |   99.5040 |   99.5381 |   99.5499 |   99.5478 |   99.5392 |   99.5036 |   99.4153 |   99.3658 |   99.3656 |   99.3657 |   99.4327 |   99.4931 |   99.4783 |   99.4831 |   99.3806 |   99.3659 |   99.3657 |   99.3901 |   99.4566 |   99.4207 |    99.4054 |   99.3654 |   99.4074 |   99.3981 |   99.3658 |   99.3658 |   99.3657 |   99.4078 |   99.4708 |   99.4998 |   99.4973 |   99.4479 |   99.4687 |   99.4711 |   99.3810 |   99.3655 |   99.4393 |   99.4860 |   99.4182 |   99.3654 |   99.3653 |   99.3654 |   99.3654 |   99.3648 |
++-----------------------------------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+-----------+
+
++----------------------------------------+-------------+-----------+------------+-----------+-----------+-----------+-----------+
+|                 Metric                 |     Sum     |    Min    |     Max    |    Avg    |  %ile 25  |  %ile 50  |  %ile 75  |
++----------------------------------------+-------------+-----------+------------+-----------+-----------+-----------+-----------+
+|        Runtime (RDTSC) [s] STAT        |     12.9546 |    0.1367 |     0.3014 |    0.2124 |    0.1842 |    0.2106 |    0.2387 |
+|        Runtime unhalted [s] STAT       |     13.6827 |    0.1287 |     0.3363 |    0.2243 |    0.1866 |    0.2230 |    0.2559 |
+|            Clock [MHz] STAT            | 204779.7078 | 2880.8439 |  3484.1431 | 3357.0444 | 3292.2474 | 3380.5515 | 3430.5125 |
+|                CPI STAT                |     30.2881 |    0.4656 |     0.8738 |    0.4965 |    0.4770 |    0.4840 |    0.4998 |
+|             Energy [J] STAT            |    133.5626 |         0 |    51.6611 |    2.1896 |         0 |         0 |         0 |
+|             Power [W] STAT             |    676.8342 |         0 |   229.1751 |   11.0956 |         0 |         0 |         0 |
+|          Energy DRAM [J] STAT          |     15.7366 |         0 |     7.2529 |    0.2580 |         0 |         0 |         0 |
+|           Power DRAM [W] STAT          |     80.1891 |         0 |    32.1748 |    1.3146 |         0 |         0 |         0 |
+|            DP [MFLOP/s] STAT           | 185746.4121 | 1793.1739 |  5024.3835 | 3045.0231 | 2314.6484 | 2790.7590 | 3826.0396 |
+|          AVX DP [MFLOP/s] STAT         | 185619.1869 | 1791.7423 |  5021.4695 | 3042.9375 | 2312.8971 | 2788.6731 | 3823.6970 |
+|          Packed [MUOPS/s] STAT         |  23210.6032 |  223.9678 |   627.9082 |  380.5017 |  289.2004 |  348.7234 |  478.0907 |
+|          Scalar [MUOPS/s] STAT         |    127.2262 |    1.4314 |     3.1375 |    2.0857 |    1.7667 |    2.0220 |    2.3115 |
+|  Memory read bandwidth [MBytes/s] STAT |  60003.2712 |         0 | 22582.8968 |  983.6602 |         0 |         0 |         0 |
+|  Memory read data volume [GBytes] STAT |     11.7674 |         0 |     4.9247 |    0.1929 |         0 |         0 |         0 |
+| Memory write bandwidth [MBytes/s] STAT |  30856.3143 |         0 | 11818.3083 |  505.8412 |         0 |         0 |         0 |
+| Memory write data volume [GBytes] STAT |      6.0790 |         0 |     2.6641 |    0.0997 |         0 |         0 |         0 |
+|    Memory bandwidth [MBytes/s] STAT    |  90859.5854 |         0 | 33832.0016 | 1489.5014 |         0 |         0 |         0 |
+|    Memory data volume [GBytes] STAT    |     17.8464 |         0 |     7.5888 |    0.2926 |         0 |         0 |         0 |
+| Operational intensity [FLOP/Byte] STAT |      0.3210 |         0 |     0.1311 |    0.0053 |         0 |         0 |         0 |
+|      Vectorization ratio [%] STAT      |   6065.7707 |   99.3648 |    99.5842 |   99.4389 |   99.3658 |   99.4207 |   99.4973 |
++----------------------------------------+-------------+-----------+------------+-----------+-----------+-----------+-----------+
+

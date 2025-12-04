@@ -1,0 +1,23 @@
+template class MatrixFreeDevice<float, 4, 4, 8>;
+template class MatrixFreeDevice<float, 5, 5, 8>;
+template class MatrixFreeDevice<float, 6, 6, 8>;
+template class MatrixFreeDevice<float, 7, 7, 8>;
+template class MatrixFreeDevice<float, 8, 8, 8>;
+template class MatrixFreeDevice<float, 9, 9, 8>;
+template class MatrixFreeDevice<float, 4, 6, 8>;
+template class MatrixFreeDevice<float, 6, 8, 8>;
+template class MatrixFreeDevice<float, 7, 9, 8>;
+template class MatrixFreeDevice<float, 8, 10, 8>;
+template class MatrixFreeDevice<float, 9, 11, 8>;
+
+template class MatrixFreeDevice<double, 4, 4, 4>;
+template class MatrixFreeDevice<double, 5, 5, 4>;
+template class MatrixFreeDevice<double, 6, 6, 4>;
+template class MatrixFreeDevice<double, 7, 7, 4>;
+template class MatrixFreeDevice<double, 8, 8, 4>;
+template class MatrixFreeDevice<double, 9, 9, 4>;
+template class MatrixFreeDevice<double, 4, 6, 4>;
+template class MatrixFreeDevice<double, 6, 8, 4>;
+template class MatrixFreeDevice<double, 7, 9, 4>;
+template class MatrixFreeDevice<double, 8, 10, 4>;
+template class MatrixFreeDevice<double, 9, 11, 4>;

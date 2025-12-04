@@ -1,0 +1,98 @@
+#!/bin/bash
+
+cd /scratch/cdspani/matrixFreeDev/runLiBCC
+
+batchSize=16
+
+for Nodes in 5 #4 8 16 32 64 128
+do
+
+for TaskperNode in 48                                                     # Tasks per Node
+do
+sed -i "3s/.*/#SBATCH --ntasks-per-node=$TaskperNode/" slurmPravega.sh
+sed -i "4s/.*/#SBATCH --nodes=$Nodes/" slurmPravega.sh
+
+Tasks=$((Nodes*TaskperNode))
+
+for Atoms in 15
+do
+
+for FeOrder in 7 8 9                                        # FeOrder
+do
+
+for Approach in MF CM                                         # Approach
+do
+
+for Vec in 64 #8 16 32 64 128 256 512 1024
+do
+
+for XC in GGA-PBE #LDA-PZ GGA-PBE Stiffness
+do
+
+for pseudo in true #true false
+do
+
+mkdir -p benchmarks
+/bin/cp -f parameters.prm parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+
+sed -i "35s/.*/  set POLYNOMIAL ORDER = "$FeOrder"/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+sed -i "62s/.*/    set CHEBY WFC BLOCK SIZE = "$Vec"/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+sed -i "63s/.*/    set WFC BLOCK SIZE = "$Vec"/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+sed -i "6s/.*/  set NATOMS                  = "$Atoms"/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+sed -i "8s/.*/  set ATOMIC COORDINATES FILE = coordinates.inp/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+sed -i "9s/.*/  set DOMAIN VECTORS FILE     = domainVectors.inp/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+
+if [ "$FeOrder" == 7 ];
+then
+    sed -ii "37s/.*/    set MESH SIZE AROUND ATOM               = 0.4/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+elif [ "$FeOrder" == 8 ];
+then
+    sed -i "37s/.*/    set MESH SIZE AROUND ATOM               = 0.4/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+elif [ "$FeOrder" == 9 ];
+then
+    sed -i "37s/.*/    set MESH SIZE AROUND ATOM               = 0.4/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+fi
+
+if [ "$Approach" == "MF" ];
+then
+    sed -i "48s/.*/set D3 ATM = true # matrixFreeFlag/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+elif [ "$Approach" == "CM" ];
+then
+    sed -i "48s/.*/set D3 ATM = false # cellmatrix/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+fi
+
+if [ "$XC" == "LDA-PZ" ];
+then
+    sed -i "44s/.*/  set EXCHANGE CORRELATION TYPE       = LDA-PZ/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+elif [ "$XC" == "GGA-PBE" ];
+then
+    sed -i "44s/.*/  set EXCHANGE CORRELATION TYPE       = GGA-PBE/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+elif [ "$XC" == "Stiffness" ];
+then
+    sed -i "49s/.*/    set D4 MBD                        = true/" parameterFile_Atoms"$Atoms"_"$Approach"_"$XC"_pseudo"$pseudo"_poly"$FeOrder"_vec"$Vec"_batchSize"$batchSize"_n"$Tasks".prm
+fi
+
+sed -i "39s/.*/FeOrder=$FeOrder/" slurmPravega.sh
+sed -i "41s/.*/Vec=$Vec/" slurmPravega.sh
+sed -i "42s/.*/batchSize=$batchSize/" slurmPravega.sh
+sed -i "43s/.*/Approach=$Approach/" slurmPravega.sh
+sed -i "44s/.*/XC=$XC/" slurmPravega.sh
+sed -i "45s/.*/pseudo=$pseudo/" slurmPravega.sh
+sed -i "46s/.*/Nodes=$Nodes/" slurmPravega.sh
+sed -i "47s/.*/TaskperNode=$TaskperNode/" slurmPravega.sh
+sed -i "48s/.*/Atoms=$Atoms/" slurmPravega.sh
+
+sleep 1
+
+sbatch slurmPravega.sh
+
+sleep 2
+
+done
+done
+done
+done
+done
+done
+done
+done

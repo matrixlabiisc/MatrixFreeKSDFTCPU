@@ -1,0 +1,76 @@
+set VERBOSITY = 4
+set USE GPU = false
+set SOLVER MODE = GS
+
+subsection Geometry
+  set NATOMS = 15
+  set NATOM TYPES=1
+  set ATOMIC COORDINATES FILE      = coordinates.inp          
+  set DOMAIN VECTORS FILE = domainVectors.inp 
+  subsection Optimization
+    set ION FORCE = false
+  end
+end
+
+subsection Boundary conditions
+  set PERIODIC1                       = true
+  set PERIODIC2                       = true
+  set PERIODIC3                       = true
+end
+
+subsection Brillouin zone k point sampling options
+  set USE TIME REVERSAL SYMMETRY = true
+  set USE GROUP SYMMETRY = true
+  subsection Monkhorst-Pack (MP) grid generation
+    set SAMPLING POINTS 1 = 1
+    set SAMPLING POINTS 2 = 1
+    set SAMPLING POINTS 3 = 1
+    set SAMPLING SHIFT 1  = 1
+    set SAMPLING SHIFT 2  = 1
+    set SAMPLING SHIFT 3  = 1
+  end
+end
+
+subsection Finite element mesh parameters
+  set POLYNOMIAL ORDER = 8
+  subsection Auto mesh generation parameters
+    set MESH SIZE AROUND ATOM = 0.4
+    set ATOM BALL RADIUS = 1.3
+    #set MESH SIZE AT ATOM = 0.04
+  end
+end
+
+subsection DFT functional parameters
+  set EXCHANGE CORRELATION TYPE   = GGA-PBE
+  set PSEUDOPOTENTIAL CALCULATION = true  
+  set PSEUDOPOTENTIAL FILE NAMES LIST = pseudo.inp
+  subsection Dispersion Correction
+    set D3 ATM                        = false       # matrixFreeFlag
+    set D4 MBD                        = false       # Stiffness
+  end
+end
+
+subsection SCF parameters
+  set TEMPERATURE                     = 500
+  set TOLERANCE                       = 1e-6
+  set MIXING METHOD                   = ANDERSON
+  set MIXING PARAMETER                = 0.7
+  set ADAPT ANDERSON MIXING PARAMETER = true
+  set MAXIMUM ITERATIONS               = 1
+  subsection Eigen-solver parameters
+      set NUMBER OF KOHN-SHAM WAVEFUNCTIONS     = 64
+      set CHEBY WFC BLOCK SIZE                  = 64
+      set WFC BLOCK SIZE                        = 64
+      set USE MIXED PREC CHEBY                  = false
+      set OVERLAP COMPUTE COMMUN CHEBY          = false
+      set OVERLAP COMPUTE COMMUN ORTHO RR       = false
+      set SUBSPACE PROJ SHEP GPU                = false
+      set ENABLE HAMILTONIAN TIMES VECTOR OPTIM = false
+      set USE RE-FORMULATED CHFSI               = false
+      set USE SINGLE PREC CHEBY                 = false
+      set USE MIXED PREC RR_SR                  = false
+      set USE MIXED PREC XTHX                   = false
+      set USE MIXED PREC XTOX                   = false
+      set RESTRICT TO SINGLE FILTER PASS        = false
+  end
+end
